@@ -47,3 +47,17 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# .txt
+.csv
+.txt
+.tsv
+.ipynb_checkpoints/
+# R
+.DS_Store
+# genomics
+.vcf.gz
+.bcf
+.cram
+.bgen
+
