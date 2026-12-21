@@ -1,6 +1,12 @@
 #!/bin/bash
 
 
+## Nov 18, 2026
+# MLM EWAS:
+# while read traits; do qsub -R y -l h_rt=200:00:00 -l h_vmem=60G -wd /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/EWAS/tmpdir -N mlm.${traits}.multi_ewas /medpop/esp2/mesbah/tools/mgb-chip-cad/scripts/run.EWAS.sh /medpop/esp2/mesbah/tools/mgb-chip-cad/scripts/EWAS.mlm.R /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/qcd_dnam_beta.comb_batch01_batch02.N1160.Sept2026.rds /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/EWAS/result/${traits}.multi_ethnicity.mlm_EWAS.Nov2026.rds /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/comb.pheno.batch01_n_batch02.covars_all.N1160.Sept2026.rds ${traits} /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/common_cpgs.batch01_batch02.sep2026.rds; done < <(echo -e "hasTET2\nhasDNMT3A\nhasCHIPvaf02\nhasCHIPvaf10\nhasASXL1")
+
+####
+
 #### Interaction Analysis: single-timepoint samples
 # no sampleid adjustment
 # while read traits; do qsub -R y -l h_rt=10:00:00 -l h_vmem=60G -wd /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/EWAS/tmpdir -N noSampIDs.CHIPxCAD.ST.${traits}.multi_ewas /medpop/esp2/mesbah/tools/mgb-chip-cad/scripts/run.EWAS.sh /medpop/esp2/mesbah/tools/mgb-chip-cad/scripts/EWAS.CHIPxCAD.R /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/qcd_dnam_beta.comb_batch01_batch02.N1160.Sept2026.rds /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/EWAS/result/noSampIDs.CHIPxCAD_ST.${traits}.multi_EWAS.10Sept2026.rds /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/pheno_covars_ST.CHIPxCAD.interactions.Sept2026.rds ${traits} /medpop/esp2/mesbah/projects/CHIP_CAD/DNAm/common_cpgs.batch01_batch02.sep2026.rds; done < <(echo -e "hasTET2\nhasDNMT3A\nhasCHIPvaf02\nhasCHIPvaf10\nhasASXL1")
